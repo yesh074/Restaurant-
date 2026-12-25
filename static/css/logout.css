@@ -1,0 +1,35 @@
+/* Logged out page */
+.logged {
+    max-width: 480px;
+    margin: 75px auto;
+    text-align: center;
+    background: #fffaf1;
+    border: 1px solid #eadcc4;
+    border-radius: 18px;
+    padding: 45px;
+}
+
+.logged h1 {
+    font-size: 48px;
+}
+
+.logged p {
+    font-size: 14px;
+}
+
+.logged .button {
+    max-width: 230px;
+    margin: 24px auto 0;
+}
+
+.check {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e7efdf;
+    color: var(--green);
+    font-size: 24px;
+}

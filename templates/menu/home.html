@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Menu | Spicy{% endblock %}
+
+{% block content %}
+<!-- Main welcome section -->
+<section class="hero">
+    <div>
+        <small>MADURAI ROOTS · BIG FLAVOUR</small>
+        <h1>Flavour that<br><i>stays with you.</i></h1>
+        <p>
+            From comforting classics to fiery favourites,
+            discover the taste of Southern Tamil Nadu.
+        </p>
+        <a class="button" href="#menu">Explore the menu ↓</a>
+    </div>
+
+    <img src="{{ url_for('static', filename='tfd-img-21441-1790172530.webp') }}" alt="Spicy restaurant food">
+</section>
+
+<!-- Restaurant menu and food category switcher -->
+<section id="menu" class="menu">
+    <div class="heading">
+        <div>
+            <small>FROM OUR KITCHEN</small>
+            <h2>Explore the menu</h2>
+        </div>
+
+        <div class="switch">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="veg">🟢 Veg</button>
+            <button type="button" data-filter="nonveg">🔴 Non-veg</button>
+        </div>
+    </div>
+
+    <!-- Flask sends the food products to this page -->
+    <div class="grid">
+        {% for product in products %}
+            <article class="food" data-category="{{ product.category }}">
+                {% if product.image and product.image.startswith('http') %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% elif product.image %}
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+                {% endif %}
+
+                <div class="foodtext">
+                    <div>
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description }}</p>
+                        <small>{{ product.category | upper }}</small>
+                    </div>
+
+                    <strong>₹{{ "%.0f" | format(product.price) }}</strong>
+                </div>
+
+                <!-- Order button in the bottom-right corner -->
+                <button type="button" class="order-button" data-name="{{ product.name }}">
+                    Order now
+                </button>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Success message shown after clicking Order now -->
+<div id="order-message" class="order-message" role="status"></div>
+{% endblock %}

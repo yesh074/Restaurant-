@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Logged out | Spicy{% endblock %}
+
+{% block content %}
+<section class="logged">
+    <div class="check">✓</div>
+
+    <small>SESSION ENDED</small>
+    <h1>See you again<br><i>soon.</i></h1>
+
+    <p>
+        You have been logged out of Spicy.
+        Your next Madurai food adventure is only a login away.
+    </p>
+
+    <a class="button" href="{{ url_for('login') }}">
+        Back to login →
+    </a>
+</section>
+{% endblock %}

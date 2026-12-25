@@ -1,0 +1,151 @@
+/* Home page: welcome section and food menu */
+/* Welcome section */
+.hero {
+    max-width: 1120px;
+    margin: 55px auto 70px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 18px 18px 18px 18px;
+}
+
+.hero .button {
+    width: 220px;
+}
+
+/* Menu section and category buttons */
+.menu {
+    background: #f7ead4;
+    padding: 60px max(7%, calc((100% - 1120px) / 2)) 80px;
+}
+
+.heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.heading h2 {
+    margin: 8px 0 0;
+}
+
+.switch {
+    display: flex;
+    gap: 5px;
+    background: #fff9ed;
+    border: 1px solid #e7d7bd;
+    border-radius: 28px;
+    padding: 5px;
+}
+
+.switch button {
+    border: 0;
+    border-radius: 22px;
+    padding: 10px 15px;
+    background: transparent;
+    color: #756b5d;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.switch button.active {
+    background: var(--maroon);
+    color: white;
+}
+
+/* Food cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.food {
+    background: #fffaf1;
+    border: 1px solid #eddfc8;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.food > img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+}
+
+.foodtext {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px;
+}
+
+.food h3 {
+    font: 600 18px "Playfair Display";
+    color: var(--maroon);
+    margin: 0 0 6px;
+}
+
+.food p {
+    font-size: 11px;
+    color: #837766;
+    margin: 0 0 8px;
+}
+
+.foodtext small {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.food strong {
+    color: var(--maroon);
+    white-space: nowrap;
+}
+
+/* Keep the Order now button at the bottom-right of each card */
+.food {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-button {
+    align-self: flex-end;
+    margin: auto 16px 16px 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--maroon);
+    color: white;
+    font: 600 12px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+/* Success message at the bottom of the screen */
+.order-message {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 14px 22px;
+    border-radius: 8px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    visibility: hidden;
+}
+
+.order-message.show {
+    visibility: visible;
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up | Spicy{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="intro">
+        <small>JOIN THE TABLE</small>
+        <h1>Your next<br><i>favourite meal.</i></h1>
+        <p>Create an account and discover the flavours of Southern Tamil Nadu.</p>
+    </div>
+
+    <!-- Signup form sends new user details to Flask -->
+    <form method="post" class="panel">
+        <small>BECOME A SPICY INSIDER</small>
+        <h2>Create account</h2>
+
+        <label>Your name</label>
+        <input type="text" name="name"
+               placeholder="Enter your name" required>
+
+        <label>Email address</label>
+        <input type="email" name="email"
+               placeholder="you@example.com" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               minlength="6" placeholder="At least 6 characters" required>
+
+        <button type="submit">
+            Sign up <b>→</b>
+        </button>
+
+        <p>
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </form>
+</section>
+{% endblock %}

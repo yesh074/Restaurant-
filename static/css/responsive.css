@@ -1,0 +1,57 @@
+/* Smaller screens (tablets and phones). Load this file last. */
+/* Tablets */
+@media (max-width: 760px) {
+    .auth,
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin: 35px auto;
+    }
+
+    .intro h1,
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero img {
+        height: 260px;
+    }
+
+    .heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .menu {
+        padding: 42px 20px;
+    }
+
+    .panel {
+        padding: 26px;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 0 20px;
+    }
+
+    .logged {
+        margin: 45px 18px;
+        padding: 30px 20px;
+    }
+
+    nav span {
+        display: none;
+    }
+}

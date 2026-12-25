@@ -1,0 +1,142 @@
+/* Shared styles: colours, header, footer, headings and buttons */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+/* Brand colours, reused below with var(--name) */
+:root {
+    --maroon: #641e16;
+    --gold: #d99a24;
+    --green: #355e3b;
+    --cream: #fff4df;
+    --ink: #25231f;
+    --terra: #b85c38;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Header and navigation */
+header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff9ed;
+    border-bottom: 1px solid #e8d9bf;
+}
+
+.brand {
+    font-size: 23px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: var(--maroon);
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--maroon);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+nav span {
+    font-size: 13px;
+    color: #766c5d;
+}
+
+main {
+    min-height: calc(100vh - 135px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #817563;
+    font-size: 12px;
+}
+
+/* Headings and text shared by several pages */
+.intro h1,
+.hero h1,
+.logged h1 {
+    font:
+        600 60px/1.08 "Playfair Display",
+        serif;
+    color: var(--maroon);
+    margin: 15px 0;
+}
+
+.intro i,
+.hero i,
+.logged i {
+    font-style: normal;
+    color: var(--terra);
+}
+
+small {
+    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.intro p,
+.hero p,
+.logged p {
+    color: #766c5d;
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+.panel h2,
+.heading h2 {
+    font: 600 31px "Playfair Display";
+    color: var(--maroon);
+    margin: 9px 0 23px;
+}
+
+/* Main buttons */
+.panel button,
+.button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: var(--maroon);
+    color: white;
+    text-decoration: none;
+    padding: 15px 18px;
+    margin-top: 23px;
+    font: 600 14px "DM Sans";
+    cursor: pointer;
+}
+
+/* Error messages */
+.flash {
+    max-width: 900px;
+    margin: 18px auto;
+    padding: 12px;
+    background: #f7e4c6;
+    color: var(--maroon);
+    border-radius: 8px;
+}

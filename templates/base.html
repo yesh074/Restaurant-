@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Spicy | Madurai Kitchen{% endblock %}</title>
+
+    <!-- Stylesheets (keep this order; responsive.css must be last) -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/menu.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/logout.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+
+<body>
+    <!-- Website header and navigation -->
+    <header>
+        <a class="brand"
+           href="{{ url_for('home') if session.get('user_id') else url_for('login') }}">
+            SPICY<span>.</span>
+        </a>
+
+        <nav>
+            {% if session.get('user_id') %}
+                <span>Hi, {{ session.get('user_name') }}</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <!-- Display messages such as login errors -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Page content is inserted here -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        SPICY. · A little heat, a lot of Madurai soul.
+    </footer>
+
+    <!-- JavaScript for the menu filter -->
+    <script src="{{ url_for('static', filename='js/menu-filter.js') }}"></script>
+    <!-- JavaScript for the Order now buttons -->
+    <script src="{{ url_for('static', filename='js/order.js') }}"></script>
+</body>
+</html>
